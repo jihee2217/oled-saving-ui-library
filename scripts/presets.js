@@ -17,7 +17,7 @@ export const PRESETS = {
       bg:      { h: 0,   s: 0,  l: 4  },  // Near-black
       surface: { h: 0,   s: 0,  l: 11 },  // Dark gray
       text:    { h: 0,   s: 0,  l: 88 },  // Light gray
-      accent:  { h: 10,  s: 65, l: 66 },  // Warm red — 배경 대비 7.24:1(높음 단계 충족), BW 0.510
+      accent:  { h: 10,  s: 65, l: 66 },  // Warm red — 배경 대비 7.24:1(높음 단계 충족), BW 0.225
     },
     description: '블랙 배경 · 어두운 표면 · 공통 컴포넌트 스타일',
   },
@@ -30,7 +30,7 @@ export const PRESETS = {
       bg:      { h: 40,  s: 20, l: 96 },  // Off-white warm
       surface: { h: 0,   s: 0,  l: 100},  // White
       text:    { h: 0,   s: 0,  l: 10 },  // Near-black
-      accent:  { h: 8,   s: 75, l: 34 },  // Deep brick red — 배경 대비 7.32:1(높음 단계 충족), BW 0.135
+      accent:  { h: 8,   s: 75, l: 34 },  // Deep brick red — 배경 대비 7.32:1(높음 단계 충족), BW 0.023
     },
     description: '오프화이트 배경 · 밝은 표면 · 공통 컴포넌트 스타일',
   },

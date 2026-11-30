@@ -7,7 +7,7 @@
  * Node.js 실행:  node --experimental-vm-modules tests/bwIndex.test.js
  */
 
-import { calcBwIndex, selfValidate } from '../scripts/bwIndex.js';
+import { calcBwIndex, selfValidate, toLinear, GAMMA } from '../scripts/bwIndex.js';
 
 const TOLERANCE = 1e-9;
 
@@ -54,5 +54,19 @@ if (result.passed) {
   console.log('✅ selfValidate() 함수 검증 완료\n');
 }
 
+// 감마 2.2 검증 — 꼭짓점은 감마와 상관없이 같으므로, 꼭짓점 사이의 색으로 확인한다.
+// Gray 128: 빛의 양 (128/255)^2.2 ≈ 0.2195, BW ≈ 0.193 (감마 1.0이면 0.481).
+// S25 Edge 1회차 실측 범위(전력계 버림 고려) 0.13~0.31 안에 있어야 한다.
+const gammaChecks = [
+  { label: 'GAMMA = 2.2',          ok: GAMMA === 2.2 },
+  { label: 'toLinear(128) ≈ 0.2195', ok: Math.abs(toLinear(128) - 0.2195) < 1e-4 },
+  { label: 'Gray 128 BW ≈ 0.193',  ok: Math.abs(calcBwIndex(128, 128, 128) - 0.1929) < 1e-3 },
+  { label: 'Gray 128 BW 실측 범위', ok: calcBwIndex(128, 128, 128) > 0.13 && calcBwIndex(128, 128, 128) < 0.31 },
+];
+gammaChecks.forEach(({ label, ok }) => {
+  if (ok) { passed++; console.log(`✅ ${label}`); }
+  else { failed++; console.error(`❌ ${label}`); }
+});
+
 export { passed, failed };
-if (failed || !result.passed) throw new Error('BW Index anchor validation failed');
+if (failed || !result.passed) throw new Error('BW Index validation failed');

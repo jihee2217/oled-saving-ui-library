@@ -266,7 +266,7 @@
               <li class="ov-fact"><span class="ov-fact-num">17배</span><span class="ov-fact-text">빨강과 청록은 둘 다 선명한 색이지만, 청록이 빨강보다 17배 밝게 켜져요. 강조색 하나만 바꿔도 차이가 나요.</span></li>
               <li class="ov-fact"><span class="ov-fact-num">한 번에 모두</span><span class="ov-fact-text">디자인 시스템에서 색 하나를 바꾸면, 그 색을 쓰는 모든 화면과 모든 사용자에게 한꺼번에 반영돼요.</span></li>
             </ul>
-            <p class="ov-note">숫자는 스마트폰 화면에 여덟 가지 색을 띄우고 전기 사용량을 잰 뒤, 흰색을 100으로 맞춘 비교값이에요. 실제로 아끼는 전기의 양은 화면 구성과 기기에 따라 달라요.</p>
+            <p class="ov-note">숫자는 스마트폰 다섯 기종에 여덟 가지 색을 띄우고 전기 사용량을 잰 뒤, 검정 화면에서도 기기가 쓰는 기본 전력을 빼고 흰색을 100으로 맞춘 비교값이에요. 기본 전력까지 더한 기기 전체로 보면 차이는 이 숫자보다 작고, 화면 구성과 기기에 따라 달라요.</p>
           </section>
 
           <section class="ov-block ov-split" aria-labelledby="ov-bw-title">
@@ -293,8 +293,8 @@
                 <button type="button" class="ov-mix-preset" data-cube-preset="128,128,128">중간 회색</button>
               </div>
               <p class="ov-note">모서리 사이의 값은 직접 잰 값이 아니라 계산한 값이에요. 이 계산 방법을 3선형 보간이라고 해요.</p>
-              <p class="ov-note">섞기 전에 색 값을 실제로 나오는 빛의 양으로 바꿔요. 화면은 색 값을 그대로 빛으로 내지 않고 곡선을 따라 내는데, 이 곡선의 휜 정도를 감마라고 해요. 웹 표준(sRGB)에 맞춰 감마 2.2를 써요. 그래서 색 값 128인 중간 회색도 빛은 절반이 아니라 약 22%만 나오고, 상자 안 점의 위치도 이 빛의 양을 기준으로 그려요.</p>
-              <p class="ov-note">Galaxy S25 Edge에서 중간 회색을 직접 재 보니 약 21~25로, 감마 2.2로 계산한 값과 가까웠어요. 색 값을 그대로 섞으면 48이 나와 실제보다 크게 잡혀요.</p>
+              <p class="ov-note">섞기 전에 색 값을 실제로 나오는 빛의 양으로 바꿔요. 화면은 색 값을 그대로 빛으로 내지 않고 곡선을 따라 내는데, 이 곡선의 휜 정도를 감마라고 해요. 웹 표준 색 공간(sRGB)에 가까운 감마 2.2를 써요. 그래서 색 값 128인 중간 회색도 빛은 절반이 아니라 약 22%만 나오고, 상자 안 점의 위치도 이 빛의 양을 기준으로 그려요.</p>
+              <p class="ov-note">중간 회색은 19로 계산돼요. 빛의 양(22%)과 조금 다른 건 빨강 · 초록 · 파랑 소자가 쓰는 전기가 서로 달라서예요. Galaxy S25 Edge에서 직접 재 보니 약 21~25로, 측정기의 정밀도 안에서 계산과 맞았어요. 색 값을 그대로 섞으면 48이 나와 실제보다 크게 잡혀요.</p>
             </div>
             <div class="ov-mix-figure">
               <svg class="ov-mix-cube" viewBox="0 0 360 330" role="img" aria-labelledby="ov-mix-cube-label"><title id="ov-mix-cube-label">여덟 색을 모서리로 하는 상자와 고른 색의 위치</title></svg>
@@ -2313,7 +2313,7 @@
 <!-- calculator:end -->
     </div>
   </div><!-- /pl-shell -->
-  <script defer src="scripts/patterns.bundle.js?v=babd1bc9a8ad"></script>
+  <script defer src="scripts/patterns.bundle.js?v=71db2bbe1ba1"></script>
 </body>
 
 </html>
