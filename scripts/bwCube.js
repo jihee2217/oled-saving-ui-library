@@ -1,9 +1,9 @@
 /**
  * bwCube.js
  * Overview의 "여덟 색 사이의 색" 그림 — RGB 정육면체에서 한 색이 여덟 꼭짓점(실측 색)에 얼마나 가까운지 계산한다.
- * 가중치는 bwIndex.js의 3선형 보간과 같은 식이다: Σ(가중치 × 꼭짓점 값) = calcBwIndex.
+ * 가중치는 bwIndex.js의 3선형 보간과 같은 식이다(색 값을 감마 2.2로 빛의 양으로 바꾼 뒤): Σ(가중치 × 꼭짓점 값) = calcBwIndex.
  */
-import { calcBwIndex } from './bwIndex.js';
+import { calcBwIndex, toLinear } from './bwIndex.js';
 
 // 꼭짓점 순서는 Overview의 여덟 색 막대(값이 낮은 순)와 같다. on = [R, G, B] 소자가 켜졌는지.
 const CUBE_VERTEX_DEFS = [
@@ -30,7 +30,7 @@ export const CUBE_VERTICES = CUBE_VERTEX_DEFS.map(([key, name, on]) => ({
  * @returns {number[]}
  */
 export function cubeWeights(r, g, b) {
-  const n = [r, g, b].map(v => Math.min(255, Math.max(0, v)) / 255);
+  const n = [r, g, b].map(toLinear);   // calcBwIndex와 같은 빛의 양(감마 2.2) 기준
   return CUBE_VERTICES.map(({ on }) => on.reduce((w, lit, axis) => w * (lit ? n[axis] : 1 - n[axis]), 1));
 }
 

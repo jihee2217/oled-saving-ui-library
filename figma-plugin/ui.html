@@ -33,6 +33,7 @@
     #status[data-tone="error"] { color: var(--figma-color-text-danger); }
     #status[data-tone="ok"] { color: var(--figma-color-text-success); }
     #status { font-size: 11px; }
+    .hint a { color: var(--figma-color-text-brand); }
   </style>
 </head>
 <body>
@@ -43,7 +44,7 @@
         <fig-input-file id="file" label="파일 고르기" accepts=".zip,.json,application/zip,application/json" multiple variant="secondary"></fig-input-file>
         <span class="file-name" id="file-name">선택한 파일 없음</span>
       </fig-field>
-      <p class="hint">사이트 계산기의 「Figma 토큰 내보내기」로 받은 .zip, 또는 그 안의 .tokens.json 파일들을 고르세요.</p>
+      <p class="hint">라이브러리 사이트(<a href="https://jihee2217.github.io/oled-saving-ui-library/patterns.html" target="_blank" rel="noopener">jihee2217.github.io/oled-saving-ui-library</a>) 계산기의 「Figma 토큰 내보내기」로 받은 .zip, 또는 그 안의 .tokens.json 파일들을 고르세요.</p>
 
       <fig-group name="가져올 것">
         <fig-field direction="horizontal">

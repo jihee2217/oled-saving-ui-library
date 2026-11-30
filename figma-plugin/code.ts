@@ -1,4 +1,4 @@
-// BW Index 토큰 가져오기
+// OLED 절감형 UI 토큰 가져오기 (OLED 절감형 UI 디자인 시스템 라이브러리)
 // 사이트 계산기의 「Figma 토큰 내보내기 (.zip)」 묶음을 읽어
 //   1) 변수 컬렉션 Color(모드 최대 6) · Space · Shape · Typescale · State · Motion
 //   2) 텍스트 스타일 baseline/* · emphasized/* (Typescale 변수에 연결)
@@ -277,6 +277,21 @@ async function importKit(m3: VariableCollection, files: { [name: string]: string
   const collections = await figma.variables.getLocalVariableCollectionsAsync()
   const all = await figma.variables.getLocalVariablesAsync()
   const m3vars = all.filter(v => v.variableCollectionId === m3.id)
+  // 글자 · 아이콘으로 쓰는 Primary · Secondary · Error(사이트 --primary-on-bg 등, 명세 4.1.4 · 4.1.8).
+  // 배포 키트에는 이 변수와 레이어 연결이 이미 있다. 원본 키트에서 처음 실행하면 변수만 만들고 연결은 하지 않는다.
+  const TEXT_ROLES: [string, string][] = [['Primary On Bg', 'primary-on-bg'], ['Secondary On Bg', 'secondary-on-bg'], ['Error On Bg', 'error-on-bg']]
+  let madeRoles = 0
+  for (const [label, css] of TEXT_ROLES) {
+    const name = `Schemes/${label}`
+    if (m3vars.some(v => v.name === name)) continue
+    const variable = figma.variables.createVariable(name, m3, 'COLOR')
+    variable.scopes = ['TEXT_FILL', 'SHAPE_FILL']
+    variable.setVariableCodeSyntax('WEB', `var(--${css})`)
+    variable.description = `글자 · 아이콘으로 쓰는 ${label.split(' ')[0]}. 배경 · Surface 계열 위에서 그 대비 단계의 본문 기준을 채우도록 명도만 옮긴 색(사이트 --${css}).`
+    m3vars.push(variable)
+    madeRoles++
+  }
+  if (madeRoles) stats.notes.push(`글자 · 아이콘용 역할 변수 ${madeRoles}개를 새로 만들었어요 — 레이어 연결은 라이브러리 배포 키트에만 되어 있어요`)
   const missing = new Set<string>()
   const wanted = colorMode === 'all' ? COLOR_MODES : [colorMode]
   for (const mode of wanted) {

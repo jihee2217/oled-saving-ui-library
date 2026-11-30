@@ -262,7 +262,7 @@
           <section class="ov-block ov-facts" aria-labelledby="ov-facts-title">
             <h3 class="ov-heading" id="ov-facts-title">작은 선택이 매일 쌓여요</h3>
             <ul class="ov-fact-list">
-              <li class="ov-fact"><span class="ov-fact-num">100 → 3</span><span class="ov-fact-text">흰 배경이 100만큼 켜진다면, 이 라이브러리의 어두운 배경은 3만큼만 켜져요.</span></li>
+              <li class="ov-fact"><span class="ov-fact-num">100 → 0.1</span><span class="ov-fact-text">흰 배경이 100만큼 켜진다면, 이 라이브러리의 어두운 배경은 0.1만큼만 켜져요. 거의 꺼진 화소와 같아요.</span></li>
               <li class="ov-fact"><span class="ov-fact-num">17배</span><span class="ov-fact-text">빨강과 청록은 둘 다 선명한 색이지만, 청록이 빨강보다 17배 밝게 켜져요. 강조색 하나만 바꿔도 차이가 나요.</span></li>
               <li class="ov-fact"><span class="ov-fact-num">한 번에 모두</span><span class="ov-fact-text">디자인 시스템에서 색 하나를 바꾸면, 그 색을 쓰는 모든 화면과 모든 사용자에게 한꺼번에 반영돼요.</span></li>
             </ul>
@@ -293,6 +293,8 @@
                 <button type="button" class="ov-mix-preset" data-cube-preset="128,128,128">중간 회색</button>
               </div>
               <p class="ov-note">모서리 사이의 값은 직접 잰 값이 아니라 계산한 값이에요. 이 계산 방법을 3선형 보간이라고 해요.</p>
+              <p class="ov-note">섞기 전에 색 값을 실제로 나오는 빛의 양으로 바꿔요. 화면은 색 값을 그대로 빛으로 내지 않고 곡선을 따라 내는데, 이 곡선의 휜 정도를 감마라고 해요. 웹 표준(sRGB)에 맞춰 감마 2.2를 써요. 그래서 색 값 128인 중간 회색도 빛은 절반이 아니라 약 22%만 나오고, 상자 안 점의 위치도 이 빛의 양을 기준으로 그려요.</p>
+              <p class="ov-note">Galaxy S25 Edge에서 중간 회색을 직접 재 보니 약 21~25로, 감마 2.2로 계산한 값과 가까웠어요. 색 값을 그대로 섞으면 48이 나와 실제보다 크게 잡혀요.</p>
             </div>
             <div class="ov-mix-figure">
               <svg class="ov-mix-cube" viewBox="0 0 360 330" role="img" aria-labelledby="ov-mix-cube-label"><title id="ov-mix-cube-label">여덟 색을 모서리로 하는 상자와 고른 색의 위치</title></svg>
@@ -2311,7 +2313,7 @@
 <!-- calculator:end -->
     </div>
   </div><!-- /pl-shell -->
-  <script defer src="scripts/patterns.bundle.js?v=bd3a95acc4b9"></script>
+  <script defer src="scripts/patterns.bundle.js?v=babd1bc9a8ad"></script>
 </body>
 
 </html>

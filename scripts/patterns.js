@@ -29,6 +29,7 @@ import { contrastTargets } from './contrastLevels.js';
 import { contrastBetween } from './contrast.js';
 import { calendarDate, shiftCalendarMonth, calendarKey } from './calendar.js';
 import { CUBE_VERTICES, cubeWeights, cubePoint } from './bwCube.js';
+import { toLinear } from './bwIndex.js';
 import { DIALOG_FOCUSABLE, dialogTabTarget, dialogHasChanges } from './dialog.js';
 import { sameDay, datePickerKeyTarget, parseDateInput, formatDateInput, nextRangeSelection, inDateRange, dateSelectable, yearRange } from './datePicker.js';
 import { dialAngle, dialValueAt, dialLabelPosition, to24Hour, from24Hour, parseTimeField, pad2 } from './timePicker.js';
@@ -632,7 +633,8 @@ document.querySelectorAll('.ov-flip').forEach(card => {
     inputs.forEach((input, axis) => { input.nextElementSibling.textContent = rgb[axis]; });
     const weights = cubeWeights(rgb[0], rgb[1], rgb[2]);
     const mixed = weights.reduce((sum, w, i) => sum + w * CUBE_VERTICES[i].value, 0);
-    const [px, py] = cubePoint(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255, box);
+    // 점의 위치도 가중치와 같은 빛의 양(감마 2.2) 기준 — 가까운 모서리일수록 많이 섞인다는 그림이 계산과 맞는다.
+    const [px, py] = cubePoint(toLinear(rgb[0]), toLinear(rgb[1]), toLinear(rgb[2]), box);
     const color = `rgb(${rgb.join(', ')})`;
     point.setAttribute('cx', px); point.setAttribute('cy', py); point.setAttribute('fill', color);
     swatch.style.background = color;

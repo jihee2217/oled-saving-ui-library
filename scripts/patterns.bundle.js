@@ -5,7 +5,26 @@
  * bwIndex.js
  * BW Index 트라이리니어 보간 순수 함수 모듈
  * PRD FR-2: 8개 RGB 꼭짓점 실측값 기반 트라이리니어 보간
+ *
+ * 색 값(0~255)은 빛의 양에 비례하지 않는다. 화면은 sRGB 감마 곡선을 따르므로
+ * 보간하기 전에 색 값을 감마 2.2로 빛의 양(0~1)으로 바꾼다.
+ * 근거: Galaxy S25 Edge 실측(2026-11-30) — Gray 128의 BW가 약 0.21~0.25로,
+ * 감마 2.0~2.2에 해당하고 색 값을 그대로 쓰는 방식(감마 1.0, 0.48)과 맞지 않았다.
+ * 꼭짓점 8개(0 또는 255)는 감마와 상관없이 실측값과 같다.
  */
+
+/** 색 값 → 빛의 양 변환에 쓰는 감마 (sRGB 근사). */
+const GAMMA = 2.2;
+
+/**
+ * 색 값(0~255)을 빛의 양(0~1)으로 바꾼다.
+ * @param {number} v 0~255
+ * @returns {number}
+ */
+function toLinear(v) {
+  const n = Math.min(255, Math.max(0, v)) / 255;
+  return Math.pow(n, GAMMA);
+}
 
 // 8개 앵커점 실측 BW Index (r, g, b 각각 0 또는 1)
 const ANCHORS = {
@@ -20,16 +39,16 @@ const ANCHORS = {
 };
 
 /**
- * 임의의 RGB 색상에 대한 BW Index를 트라이리니어 보간으로 계산
+ * 임의의 RGB 색상에 대한 BW Index를 트라이리니어 보간으로 계산(빛의 양 기준, 감마 2.2)
  * @param {number} r - Red   0~255
  * @param {number} g - Green 0~255
  * @param {number} b - Blue  0~255
  * @returns {number} BW Index (0.00 ~ 1.00)
  */
 function calcBwIndex(r, g, b) {
-  const rn = r / 255;
-  const gn = g / 255;
-  const bn = b / 255;
+  const rn = toLinear(r);
+  const gn = toLinear(g);
+  const bn = toLinear(b);
 
   const { V000, V100, V010, V001, V110, V101, V011, V111 } = ANCHORS;
 
@@ -5760,7 +5779,7 @@ function calendarWeeks(date) {
 /**
  * bwCube.js
  * Overview의 "여덟 색 사이의 색" 그림 — RGB 정육면체에서 한 색이 여덟 꼭짓점(실측 색)에 얼마나 가까운지 계산한다.
- * 가중치는 bwIndex.js의 3선형 보간과 같은 식이다: Σ(가중치 × 꼭짓점 값) = calcBwIndex.
+ * 가중치는 bwIndex.js의 3선형 보간과 같은 식이다(색 값을 감마 2.2로 빛의 양으로 바꾼 뒤): Σ(가중치 × 꼭짓점 값) = calcBwIndex.
  */
 
 // 꼭짓점 순서는 Overview의 여덟 색 막대(값이 낮은 순)와 같다. on = [R, G, B] 소자가 켜졌는지.
@@ -5788,7 +5807,7 @@ const CUBE_VERTICES = CUBE_VERTEX_DEFS.map(([key, name, on]) => ({
  * @returns {number[]}
  */
 function cubeWeights(r, g, b) {
-  const n = [r, g, b].map(v => Math.min(255, Math.max(0, v)) / 255);
+  const n = [r, g, b].map(toLinear);   // calcBwIndex와 같은 빛의 양(감마 2.2) 기준
   return CUBE_VERTICES.map(({ on }) => on.reduce((w, lit, axis) => w * (lit ? n[axis] : 1 - n[axis]), 1));
 }
 
@@ -5965,6 +5984,7 @@ function parseTimeField(text, mode, { is24h = false } = {}) {
 
 /** 두 자리 표시. */
 function pad2(n) { return String(n).padStart(2, '0'); }
+
 
 
 
@@ -6599,7 +6619,8 @@ document.querySelectorAll('.ov-flip').forEach(card => {
     inputs.forEach((input, axis) => { input.nextElementSibling.textContent = rgb[axis]; });
     const weights = cubeWeights(rgb[0], rgb[1], rgb[2]);
     const mixed = weights.reduce((sum, w, i) => sum + w * CUBE_VERTICES[i].value, 0);
-    const [px, py] = cubePoint(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255, box);
+    // 점의 위치도 가중치와 같은 빛의 양(감마 2.2) 기준 — 가까운 모서리일수록 많이 섞인다는 그림이 계산과 맞는다.
+    const [px, py] = cubePoint(toLinear(rgb[0]), toLinear(rgb[1]), toLinear(rgb[2]), box);
     const color = `rgb(${rgb.join(', ')})`;
     point.setAttribute('cx', px); point.setAttribute('cy', py); point.setAttribute('fill', color);
     swatch.style.background = color;
